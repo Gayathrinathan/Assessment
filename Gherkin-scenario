@@ -1,0 +1,16 @@
+Feature: Product Purchase End-to-End process
+
+Scenario: Registered user completes a valid product purchase and receives confirmation message.
+
+    Given the user opens a web browser
+    And the user navigates to "https://www.saucedemo.com/"
+    When the user logs in with valid username "standard_user" and password "secret_sauce"
+    Then the user land in the dashboard page
+    And the user sorts products by "Price (low to high)" and adds the lowest-priced product to the cart
+    Then select the product,click on the "Add to cart" button
+    And proceeds to checkout providing valid personal information
+    Then the system displays an order summary with correct product and price details
+    And click "Finish" button the user completes the purchase successfully
+    And the confirmation message "Thank you for your order!" is displayed
+    And click "BackHome" button
+    And user back to the Home page
